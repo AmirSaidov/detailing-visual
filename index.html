@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GLOSSLAB: детейлинг-студия. Полировка, керамика, бронеплёнка</title>
+  <meta name="description" content="Детейлинг-студия GLOSSLAB: полировка, керамика, бронеплёнка, химчистка и тонировка. Онлайн-запись на удобное время." />
+  <meta name="theme-color" content="#0A0A0B" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:title" content="GLOSSLAB: вернём заводской блеск" />
+  <meta property="og:description" content="Полировка, керамика, бронеплёнка. Онлайн-запись." />
+  <meta property="og:image" content="./og-image.svg" />
+  <!-- Шрифты лежат локально (public/fonts) и предзагружаются: без запросов к Google и без сдвига вёрстки -->
+  <link rel="preload" href="./fonts/oswald-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: 'Oswald'; font-style: normal; font-weight: 600; font-display: swap; src: url(./fonts/oswald-cyrillic-600-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'Oswald'; font-style: normal; font-weight: 600; font-display: swap; src: url(./fonts/oswald-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'Oswald'; font-style: normal; font-weight: 700; font-display: swap; src: url(./fonts/oswald-cyrillic-700-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'Oswald'; font-style: normal; font-weight: 700; font-display: swap; src: url(./fonts/oswald-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(./fonts/manrope-cyrillic-wght-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(./fonts/manrope-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  </style>
+  <script>
+    // До загрузки JS: помечаем, что анимации будут (чтобы не мигал контент до прелоадера)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
+</head>
+<body>
+  <!-- Прелоадер -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__logo">
+      <span class="preloader__base">GLOSSLAB</span>
+      <span class="preloader__fill">GLOSSLAB</span>
+    </div>
+    <div class="preloader__count"><span>0</span>%</div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"><span class="cursor__label"></span></div></div>
+
+  <!-- 1. Шапка -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="GLOSSLAB: на главную">GLOSS<span>LAB</span></a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="#services">Услуги</a>
+        <a href="#compare">До/после</a>
+        <a href="#packages">Пакеты</a>
+        <a href="#booking">Запись</a>
+      </nav>
+      <a href="#booking" class="btn btn--accent btn--sm header__cta" data-magnetic>Записаться</a>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+      <a href="#services"><span>01</span>Услуги</a>
+      <a href="#compare"><span>02</span>До/после</a>
+      <a href="#packages"><span>03</span>Пакеты</a>
+      <a href="#booking"><span>04</span>Запись</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+      <span>Ежедневно 9:00–21:00</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 2. Герой -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <div class="pill hero__pill"><span class="pill__dot"></span>Свободные окна сегодня</div>
+          <h1 class="hero__title" data-depth="-8">
+            <span class="line-mask"><span class="line">Вернём</span></span>
+            <span class="line-mask"><span class="line shine">Заводской блеск</span></span>
+          </h1>
+          <div class="hero__row">
+            <p class="hero__lead">Полировка, керамика и бронеплёнка в студии с тёплым боксом и правильным светом. Делаем так, что машину не узнаёт даже владелец.</p>
+            <div class="hero__actions">
+              <a href="#booking" class="btn btn--accent btn--glow" data-magnetic>Записаться онлайн
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a href="#packages" class="btn btn--ghost" data-magnetic>Цены</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__glow-wrap" data-depth="-30" aria-hidden="true"><div class="hero__glow"></div></div>
+          <div class="hero__3d" aria-hidden="true"></div>
+          <div class="hero__car-par" data-depth="16"><div class="hero__car" id="hero-car">
+              <div class="car">
+                <img class="car__reflect" src="/src/assets/car/car.webp" alt="" aria-hidden="true" draggable="false" />
+                <img class="car__img" src="/src/assets/car/car.webp" width="1155" height="353" alt="Тёмный глянцевый седан в профиль" draggable="false" fetchpriority="high" />
+                <img class="car__wheel wheel-spin" src="/src/assets/car/wheel-rear.webp" alt="" aria-hidden="true" draggable="false" style="left:13.074%;top:50.708%;width:15.065%" />
+                <img class="car__wheel wheel-spin" src="/src/assets/car/wheel-front.webp" alt="" aria-hidden="true" draggable="false" style="left:76.883%;top:50.142%;width:15.065%" />
+                <div class="car__fx car__under" aria-hidden="true"></div>
+                <div class="car__fx car__glare" aria-hidden="true"><div class="car__glare-band"></div></div>
+              </div>
+            </div></div>
+          <div class="float-par float-par--a" data-depth="34">
+            <div class="float-card float-card--a">
+              <b>9H</b><span>твёрдость<br />керамики</span>
+            </div>
+          </div>
+          <div class="float-par float-par--b" data-depth="-26">
+            <div class="float-card float-card--b">
+              <b>до 5 лет</b><span>защита<br />кузова</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Бегущая строка -->
+    <div class="marquee" aria-label="Полировка, керамика, бронеплёнка, химчистка, тонировка, детейлинг-мойка">
+      <div class="marquee__track" aria-hidden="true"></div>
+    </div>
+
+    <!-- 4. Услуги -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">01 / Что делаем</p>
+          <h2 class="section__title" data-split>Услуги</h2>
+          <p class="section__sub">Шесть направлений, одна студия. Работаем с премиальной химией и даём гарантию на каждый этап.</p>
+        </div>
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. До / после -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">02 / Результат</p>
+          <h2 class="section__title" data-split>До / после</h2>
+          <p class="section__sub">Потяните разделитель: слева кузов после полировки и керамики, справа тот же автомобиль до работ.</p>
+        </div>
+        <div class="cmp" data-cursor="drag" style="--pos:50">
+          <img class="cmp__img" src="/src/assets/car/compare-after.webp" width="1600" height="510" alt="Кузов после полировки и керамики: глубокий глянец" loading="lazy" draggable="false" />
+          <img class="cmp__img cmp__before" src="/src/assets/car/compare-before.webp" width="1600" height="510" alt="Тот же кузов до работ: мутный лак, паутинка, пыль" loading="lazy" draggable="false" />
+          <span class="cmp__tag cmp__tag--after">После</span>
+          <span class="cmp__tag cmp__tag--before">До</span>
+          <div class="cmp__handle" role="slider" tabindex="0" aria-label="Разделитель до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <span class="cmp__knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Пакеты -->
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">03 / Комплексы</p>
+          <h2 class="section__title" data-split>Пакеты</h2>
+          <p class="section__sub">Собрали популярные сочетания услуг. Выходит выгоднее, чем по отдельности.</p>
+        </div>
+        <div class="packages-grid" id="packages-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Онлайн-запись -->
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">04 / Без звонков</p>
+          <h2 class="section__title" data-split>Онлайн-запись</h2>
+          <p class="section__sub">Выберите услугу, день и время. Мастер перезвонит в течение 15 минут и подтвердит детали.</p>
+        </div>
+
+        <div class="booking">
+          <div class="booking__steps">
+            <div class="step">
+              <div class="step__label"><span>1</span>Услуга</div>
+              <div class="chips" id="chips-services"></div>
+            </div>
+            <div class="step">
+              <div class="step__label"><span>2</span>Дата</div>
+              <div class="days" id="chips-days"></div>
+            </div>
+            <div class="step">
+              <div class="step__label"><span>3</span>Время <em class="step__legend"><i></i>занято</em></div>
+              <div class="times" id="chips-times"></div>
+            </div>
+          </div>
+
+          <aside class="summary" aria-live="polite">
+            <div class="summary__form">
+              <p class="summary__title">Ваша запись</p>
+              <dl class="summary__list">
+                <div><dt>Услуга</dt><dd id="sum-service">—</dd></div>
+                <div><dt>Дата</dt><dd id="sum-date">—</dd></div>
+                <div><dt>Время</dt><dd id="sum-time">—</dd></div>
+              </dl>
+              <div class="summary__total">
+                <span>Стоимость</span>
+                <strong id="sum-price">—</strong>
+              </div>
+              <label class="field">
+                <span>Телефон</span>
+                <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" />
+              </label>
+              <div class="confirm-wrap">
+                <button class="btn btn--accent btn--block confirm" id="confirm" data-magnetic>
+                  <span class="confirm__text">Подтвердить запись</span>
+                  <svg class="confirm__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>
+                </button>
+              </div>
+              <p class="summary__hint" id="sum-hint">Выберите услугу, время и укажите телефон</p>
+            </div>
+
+            <div class="success" hidden>
+              <div class="success__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>
+              </div>
+              <p class="success__eyebrow">Готово</p>
+              <h3 class="success__title" id="success-title">Вы записаны</h3>
+              <p class="success__text" id="success-text"></p>
+              <button class="btn btn--ghost btn--block" id="booking-reset">Записаться ещё</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span class="footer__label">Адрес</span>
+          <p>Москва, ул. Электрозаводская, 21<br />въезд со двора, бокс 4</p>
+        </div>
+        <div class="footer__col">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span class="footer__label">Часы</span>
+          <p>Ежедневно<br />9:00–21:00</p>
+        </div>
+        <div class="footer__col">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+          <span class="footer__label">Телефон</span>
+          <p><a href="tel:+79991234567">+7 (999) 123-45-67</a><br />Telegram / WhatsApp</p>
+        </div>
+      </div>
+      <div class="footer__big" aria-hidden="true">GLOSSLAB</div>
+      <div class="footer__bottom">
+        <span>© 2026 GLOSSLAB. Детейлинг-студия</span>
+        <span class="footer__credit">3D-модель: <a href="https://sketchfab.com/3d-models/bmw-m5-cs-f90-8f74fb3420e24213aaeea33dc99450a3" target="_blank" rel="noopener">«BMW M5 CS (F90)»</a>, автор <a href="https://sketchfab.com/890244234" target="_blank" rel="noopener">fvrenbld</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

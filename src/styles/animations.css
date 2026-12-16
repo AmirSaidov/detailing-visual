@@ -1,0 +1,52 @@
+/* Постоянные CSS-анимации. Всё, что движется через JS, живёт в TS-модулях. */
+
+/* Блик по тексту «ЗАВОДСКОЙ БЛЕСК» */
+.shine { animation: shine 4.2s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes shine {
+  0% { background-position: 100% 0; }
+  55%, 100% { background-position: 0% 0; }
+}
+
+/* Мигающая точка «Свободные окна сегодня» */
+.pill__dot::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  animation: ping 1.8s var(--ease-out) infinite;
+}
+.pill__dot { animation: blink 1.8s ease-in-out infinite; }
+@keyframes ping {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Пульс свечения кнопки в шапке */
+.header__cta { animation: pulse 2.6s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0), 0 0 18px rgba(var(--accent-rgb), 0.15); }
+  50% { box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0.12), 0 0 34px rgba(var(--accent-rgb), 0.45); }
+}
+
+/* Обводка, бегущая по периметру карточки */
+@keyframes trace {
+  to { --angle: 360deg; }
+}
+
+/* ---------- prefers-reduced-motion: всё выключаем ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .shine { background-position: 100% 0; }
+  .pill__dot::after { display: none; }
+  .service:hover { transform: none; }
+}

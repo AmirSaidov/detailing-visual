@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/" /><title>render compare</title>
+<style>html,body{margin:0;background:#16171a}canvas{display:block;width:100%}</style></head>
+<body>
+<!-- Dev-only: рендерит профиль машины «после» и «до» в PNG для секции «До / после».
+     Запуск: npm run dev → http://localhost:5173/dev/render-compare.html?az=0 ; картинки в window.__shots -->
+<script type="module">
+import * as THREE from 'three';
+import { loadCarGLTF, prepareModel, studioEnvironment, buildLooks, floorFX, studioLights, CAR_LENGTH } from '/src/three/car.ts';
+const P = new URLSearchParams(location.search);
+const W = 2200, H = 860;
+const az = Number(P.get('az') ?? 0), el = Number(P.get('el') ?? 3);
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = Number(P.get("exp") ?? 1.3);
+r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor(0x000000, 0);
+document.body.append(r.domElement);
+const scene = new THREE.Scene();
+const env = studioEnvironment(r); scene.environment = env;
+const { model, size } = prepareModel(await loadCarGLTF());
+const looks = buildLooks(model, env);
+const car = new THREE.Group(); car.add(model, floorFX(size, 0)); scene.add(car); studioLights(car, scene);
+const cam = new THREE.PerspectiveCamera(16, W / H, 0.1, 200);
+const t = Math.tan(THREE.MathUtils.degToRad(8));
+const dist = CAR_LENGTH / 0.9 / (2 * t * cam.aspect);
+const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
+const ty = size.y * 0.47;
+cam.position.set(Math.sin(a) * Math.cos(e) * dist, ty + Math.sin(e) * dist, Math.cos(a) * Math.cos(e) * dist);
+cam.lookAt(0, ty, 0);
+const shots = {};
+for (const k of ['before', 'after']) { looks[k](); r.render(scene, cam); shots[k] = r.domElement.toDataURL('image/png'); }
+window.__shots = shots;
+</script></body></html>
